@@ -92,6 +92,8 @@ export default function Home() {
   const [specials, setSpecials] = useState<Special[]>([]);
   const [visibleCards, setVisibleCards] = useState<number>(0);
   const [error, setError] = useState<string | null>(null);
+  const [isSample, setIsSample] = useState(false);
+  const [loadingSample, setLoadingSample] = useState(false);
 
   const fileRefs = useRef<Record<FileKey, HTMLInputElement | null>>({
     menu: null,
@@ -107,7 +109,30 @@ export default function Home() {
       return;
     }
     setError(null);
+    setIsSample(false);
     setFiles((prev) => ({ ...prev, [key]: file }));
+  }, []);
+
+  const loadSample = useCallback(async () => {
+    setError(null);
+    setLoadingSample(true);
+    try {
+      const [menuText, inventoryText, salesText] = await Promise.all([
+        fetch("/sample-data/menu.csv").then((r) => r.text()),
+        fetch("/sample-data/inventory.csv").then((r) => r.text()),
+        fetch("/sample-data/sales_report.csv").then((r) => r.text()),
+      ]);
+      setFiles({
+        menu: new File([menuText], "menu.csv", { type: "text/csv" }),
+        inventory: new File([inventoryText], "inventory.csv", { type: "text/csv" }),
+        sales: new File([salesText], "sales_report.csv", { type: "text/csv" }),
+      });
+      setIsSample(true);
+    } catch {
+      setError("Couldn't load the sample data. Please try again.");
+    } finally {
+      setLoadingSample(false);
+    }
   }, []);
 
   const onDrop = useCallback(
@@ -158,6 +183,7 @@ export default function Home() {
     formData.append("menu", files.menu!);
     formData.append("inventory", files.inventory!);
     formData.append("sales", files.sales!);
+    formData.append("sample", isSample ? "true" : "false");
 
     try {
       const stepDelay = ANALYSIS_STEPS.length * 700 + 400;
@@ -190,6 +216,7 @@ export default function Home() {
     setVisibleCards(0);
     setVisibleSteps(0);
     setError(null);
+    setIsSample(false);
     Object.values(fileRefs.current).forEach((ref) => {
       if (ref) ref.value = "";
     });
@@ -275,6 +302,33 @@ export default function Home() {
         {/* Upload section */}
         {specials.length === 0 && (
           <div className="mb-10">
+            <div className="flex items-center justify-between gap-4 mb-4">
+              <p
+                className="text-xs uppercase tracking-widest"
+                style={{ color: "var(--muted)" }}
+              >
+                Your data
+              </p>
+              <button
+                onClick={loadSample}
+                disabled={loadingSample}
+                className="text-xs font-medium px-3 py-1.5 rounded-md transition-colors cursor-pointer"
+                style={{
+                  border: "1px solid var(--border)",
+                  color: loadingSample ? "var(--muted)" : "var(--ink)",
+                  background: "transparent",
+                }}
+                onMouseEnter={(e) => {
+                  if (!loadingSample) e.currentTarget.style.background = "var(--surface)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = "transparent";
+                }}
+              >
+                {loadingSample ? "Loading sample..." : "Load sample restaurant"}
+              </button>
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
               {UPLOAD_ZONES.map(({ key, label, sublabel }) => {
                 const file = files[key];
@@ -362,6 +416,13 @@ export default function Home() {
                 );
               })}
             </div>
+
+            {isSample && (
+              <p className="text-xs mb-6" style={{ color: "var(--muted)" }}>
+                Using the sample Italian restaurant data set. Upload your own files above to
+                replace it.
+              </p>
+            )}
 
             {error && (
               <div

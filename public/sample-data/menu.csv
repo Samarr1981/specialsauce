@@ -1,0 +1,9 @@
+item_id,name,category,base_ingredients,price
+M001,Grilled Salmon,Mains,"salmon fillet, lemon, dill, olive oil",28.00
+M002,Beef Burger,Mains,"beef patty, brioche bun, lettuce, tomato",18.00
+M003,Caesar Salad,Starters,"romaine lettuce, parmesan, croutons, caesar dressing",14.00
+M004,Mushroom Risotto,Mains,"arborio rice, mixed mushrooms, parmesan, white wine",22.00
+M005,Chocolate Lava Cake,Desserts,"dark chocolate, butter, eggs, flour",12.00
+M006,Butternut Soup,Starters,"butternut squash, cream, ginger, vegetable stock",11.00
+M007,Prawn Linguine,Mains,"linguine, prawns, cherry tomatoes, garlic, white wine",26.00
+M008,Cheesecake,Desserts,"cream cheese, graham crackers, sugar, vanilla",10.00

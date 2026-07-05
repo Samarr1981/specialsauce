@@ -1,0 +1,9 @@
+item_id,name,units_sold_this_week,units_sold_last_week,avg_weekly_sales,revenue_this_week
+M001,Grilled Salmon,8,22,20,224.00
+M002,Beef Burger,45,42,40,810.00
+M003,Caesar Salad,38,35,32,532.00
+M004,Mushroom Risotto,12,14,15,264.00
+M005,Chocolate Lava Cake,28,30,26,336.00
+M006,Butternut Soup,4,18,16,44.00
+M007,Prawn Linguine,18,20,19,468.00
+M008,Cheesecake,24,22,21,240.00

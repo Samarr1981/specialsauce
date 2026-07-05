@@ -1,0 +1,32 @@
+{
+  "specials": [
+    {
+      "name": "Miso-Glazed Salmon with Crispy Lemon-Dill Gremolata",
+      "description": "A thick-cut Atlantic salmon fillet lacquered in a warm miso-honey glaze, finished with a vibrant gremolata of fresh dill, charred lemon zest, and toasted pine nuts. Served over whipped cauliflower and a drizzle of brown butter.",
+      "reason": "Salmon stock sits at 42kg against a weekly usage of 10kg, over 4x normal levels. Sales have also collapsed from 22 units last week to just 8 this week, far below the 20-unit average. Dill is similarly overstocked at 25 bunches against an 8-bunch average usage. This dish makes both ingredients the undisputed stars rather than supporting players.",
+      "suggested_price": "$32.00",
+      "badge": "Chef's Pick"
+    },
+    {
+      "name": "Roasted Butternut & Mushroom Galette",
+      "description": "A rustic free-form tart filled with slow-roasted butternut squash ribbons, wild forest mushrooms sauteed in white wine and thyme, and a velvet layer of whipped ricotta. Topped with shaved parmesan, crispy sage, and a drizzle of truffle oil. Served with a lightly dressed bitter greens salad.",
+      "reason": "Butternut squash is critically overstocked at 55kg against a 12kg weekly usage, nearly a 5-week supply, and Butternut Soup sales have crashed to just 4 units this week versus a 16-unit average. Mixed mushrooms are also sitting at 28kg against an 8kg usage rate. Pairing these two overstocked heroes in a shareable, elegant galette repositions them in a far more exciting format.",
+      "suggested_price": "$24.00",
+      "badge": "This Week Only"
+    },
+    {
+      "name": "Whipped Dark Chocolate & Cream Pots with Candied Lemon",
+      "description": "Intensely rich Belgian dark chocolate mousse whipped with fresh cream into silky, cloud-like pots. Layered with a bright house-made candied lemon curd and finished with a dusting of cocoa and a single flaked sea salt crystal. Elegant, indulgent, and impossible to share.",
+      "reason": "Dark chocolate stock stands at 12kg against a 5kg weekly usage, and cream is at 20 litres against 15 litres usage, both comfortably above their buffers. Lemons are at double normal stock at 80 units versus a 40-unit average. Rather than defaulting to another Chocolate Lava Cake, this dessert uses all three overstocked ingredients in a distinct, premium format that commands attention on its own.",
+      "suggested_price": "$13.00",
+      "badge": "Staff Favourite"
+    },
+    {
+      "name": "Garlic & Cherry Tomato Prawn Bruschetta Board",
+      "description": "A sharing starter of flame-blistered cherry tomatoes slow-collapsed with whole roasted garlic cloves, white wine, and smoked paprika, piled generously over grilled sourdough and crowned with pan-seared butter prawns. Finished with a squeeze of fresh lemon, torn basil, and a scatter of sea salt flakes. Built to share, or not.",
+      "reason": "Cherry tomatoes are at 35kg against a 20kg weekly average, garlic at 60 heads versus 30-head usage, and lemons at 80 units, all running well above normal levels. Prawns at 18kg are also slightly ahead of their 14kg usage. Framing these as a convivial sharing board starter elevates what are everyday ingredients into something that feels seasonal and social, driving covers rather than just clearing stock.",
+      "suggested_price": "$19.00",
+      "badge": "This Week Only"
+    }
+  ]
+}
