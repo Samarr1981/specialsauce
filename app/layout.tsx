@@ -1,15 +1,23 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
 
-const geist = Geist({
-  variable: "--font-geist-sans",
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
+  weight: ["400", "600"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
-  title: "SpecialSauce — Weekly Specials Generator",
-  description: "Turn excess inventory into tonight's best dish",
+  title: "SpecialSauce: Weekly Specials from What's on Hand",
+  description:
+    "Upload your menu, inventory, and sales data. Get specials built from stock you already have too much of.",
 };
 
 export default function RootLayout({
@@ -18,10 +26,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geist.variable} h-full`}>
-      <body className="min-h-full bg-[#fffbf7] font-sans antialiased">
-        {children}
-      </body>
+    <html lang="en" className={`${fraunces.variable} ${inter.variable} h-full`}>
+      <body className="min-h-full antialiased">{children}</body>
     </html>
   );
 }

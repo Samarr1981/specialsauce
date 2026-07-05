@@ -1,50 +1,49 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0f0d0b;
-  --surface: #1a1714;
-  --surface2: #242018;
-  --border: #2e2a24;
-  --orange: #e86c2f;
-  --orange-light: #f28c52;
-  --gold: #c9a84c;
-  --text: #f0ebe4;
-  --text-muted: #8a8278;
-  --text-dim: #4a4642;
-  --green: #4caf7d;
+  --bg: #FBFAF8;
+  --surface: #FFFFFF;
+  --ink: #1A1815;
+  --muted: #6B6862;
+  --border: #E7E4DE;
+  --accent: #2F5D3A;
+  --accent-hover: #264C30;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
 }
 
 body {
   background: var(--bg);
-  color: var(--text);
-  font-family: 'Georgia', serif;
+  color: var(--ink);
+  font-family: var(--font-body);
 }
 
 @keyframes fadeSlideIn {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes stepFadeIn {
-  from { opacity: 0; transform: translateX(-10px); }
+  from { opacity: 0; transform: translateX(-6px); }
   to { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes pulseDot {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
+  50% { opacity: 0.25; }
 }
 
 .animate-fade-slide {
   opacity: 0;
-  animation: fadeSlideIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fadeSlideIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .animate-step {
   opacity: 0;
-  animation: stepFadeIn 0.35s ease-out forwards;
+  animation: stepFadeIn 0.3s ease-out forwards;
 }
 
 .animate-pulse-dot {
-  animation: pulseDot 1.2s ease-in-out infinite;
+  animation: pulseDot 1.4s ease-in-out infinite;
 }
