@@ -1,14 +1,11 @@
 "use client";
 
 import { useState, useRef, useCallback, useEffect } from "react";
-
-interface Special {
-  name: string;
-  description: string;
-  reason: string;
-  suggested_price: string;
-  badge: string;
-}
+import { CheckIcon } from "./components/icons";
+import { UploadZone, type FileKey } from "./components/UploadZone";
+import { SampleDataButton, SampleDataIndicator } from "./components/SampleDataButton";
+import { SpecialCard, type Special } from "./components/SpecialCard";
+import { AnalysisProgress } from "./components/AnalysisProgress";
 
 const ANALYSIS_STEPS = [
   "Reading the menu",
@@ -18,67 +15,17 @@ const ANALYSIS_STEPS = [
   "Drafting four specials",
 ];
 
-type FileKey = "menu" | "inventory" | "sales";
-
-interface UploadZone {
+interface UploadZoneConfig {
   key: FileKey;
   label: string;
   sublabel: string;
 }
 
-const UPLOAD_ZONES: UploadZone[] = [
+const UPLOAD_ZONES: UploadZoneConfig[] = [
   { key: "menu", label: "Menu", sublabel: "Current items and prices" },
   { key: "inventory", label: "Inventory", sublabel: "What's on hand right now" },
   { key: "sales", label: "Sales report", sublabel: "Last seven days of sales" },
 ];
-
-function stripEmDashes(text: string): string {
-  return text.replace(/\s*—\s*/g, ", ");
-}
-
-function ZoneIcon({ zoneKey }: { zoneKey: FileKey }) {
-  const common = {
-    width: 18,
-    height: 18,
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.5,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-  };
-  if (zoneKey === "menu") {
-    return (
-      <svg {...common}>
-        <path d="M6 3h9l3 3v15H6z" />
-        <path d="M9 9h6M9 13h6M9 17h4" />
-      </svg>
-    );
-  }
-  if (zoneKey === "inventory") {
-    return (
-      <svg {...common}>
-        <path d="M4 7l8-4 8 4-8 4-8-4z" />
-        <path d="M4 7v10l8 4 8-4V7" />
-        <path d="M12 11v10" />
-      </svg>
-    );
-  }
-  return (
-    <svg {...common}>
-      <path d="M4 20V10M11 20V4M18 20v-7" />
-      <path d="M3 20h18" />
-    </svg>
-  );
-}
-
-function CheckIcon({ color = "var(--ink)" }: { color?: string }) {
-  return (
-    <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={2}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-    </svg>
-  );
-}
 
 export default function Home() {
   const [files, setFiles] = useState<Record<FileKey, File | null>>({
@@ -302,127 +249,33 @@ export default function Home() {
         {/* Upload section */}
         {specials.length === 0 && (
           <div className="mb-10">
-            <div className="flex items-center justify-between gap-4 mb-4">
-              <p
-                className="text-xs uppercase tracking-widest"
-                style={{ color: "var(--muted)" }}
-              >
-                Your data
-              </p>
-              <button
-                onClick={loadSample}
-                disabled={loadingSample}
-                className="text-xs font-medium px-3 py-1.5 rounded-md transition-colors cursor-pointer"
-                style={{
-                  border: "1px solid var(--border)",
-                  color: loadingSample ? "var(--muted)" : "var(--ink)",
-                  background: "transparent",
-                }}
-                onMouseEnter={(e) => {
-                  if (!loadingSample) e.currentTarget.style.background = "var(--surface)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = "transparent";
-                }}
-              >
-                {loadingSample ? "Loading sample..." : "Load sample restaurant"}
-              </button>
-            </div>
+            <SampleDataButton loadingSample={loadingSample} onLoadSample={loadSample} />
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-              {UPLOAD_ZONES.map(({ key, label, sublabel }) => {
-                const file = files[key];
-                const isDragging = dragging === key;
-
-                const borderColor = file
-                  ? "var(--accent)"
-                  : isDragging
-                  ? "var(--ink)"
-                  : "var(--border)";
-
-                return (
-                  <div
-                    key={key}
-                    onDragOver={(e) => {
-                      e.preventDefault();
-                      setDragging(key);
-                    }}
-                    onDragLeave={() => setDragging(null)}
-                    onDrop={(e) => onDrop(key, e)}
-                    onClick={() => fileRefs.current[key]?.click()}
-                    className="relative cursor-pointer rounded-xl p-5 transition-colors duration-150 select-none"
-                    style={{
-                      background: "var(--surface)",
-                      border: `1px solid ${borderColor}`,
-                    }}
-                    onMouseEnter={(e) => {
-                      if (!file && !isDragging) {
-                        e.currentTarget.style.borderColor = "var(--ink)";
-                      }
-                    }}
-                    onMouseLeave={(e) => {
-                      if (!file && !isDragging) {
-                        e.currentTarget.style.borderColor = "var(--border)";
-                      }
-                    }}
-                  >
-                    <input
-                      ref={(el) => {
-                        fileRefs.current[key] = el;
-                      }}
-                      type="file"
-                      accept=".csv,text/csv"
-                      className="hidden"
-                      onChange={(e) => onInputChange(key, e)}
-                    />
-                    <div className="flex flex-col items-start text-left gap-3">
-                      <div
-                        className="w-9 h-9 rounded-md flex items-center justify-center"
-                        style={{
-                          border: "1px solid var(--border)",
-                          color: file ? "var(--accent)" : "var(--muted)",
-                        }}
-                      >
-                        {file ? <CheckIcon color="var(--accent)" /> : <ZoneIcon zoneKey={key} />}
-                      </div>
-                      <div>
-                        <p className="font-medium text-sm" style={{ color: "var(--ink)" }}>
-                          {label}
-                        </p>
-                        <p className="text-xs mt-0.5" style={{ color: "var(--muted)" }}>
-                          {sublabel}
-                        </p>
-                      </div>
-                      {file ? (
-                        <span
-                          className="inline-flex items-center text-xs px-2.5 py-1 rounded-md max-w-full"
-                          style={{
-                            border: "1px solid var(--border)",
-                            color: "var(--ink)",
-                          }}
-                        >
-                          <span className="truncate max-w-40">{file.name}</span>
-                        </span>
-                      ) : (
-                        <p className="text-xs" style={{ color: "var(--muted)" }}>
-                          Drop file here, or{" "}
-                          <span style={{ color: "var(--ink)", textDecoration: "underline" }}>
-                            browse
-                          </span>
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
+              {UPLOAD_ZONES.map(({ key, label, sublabel }) => (
+                <UploadZone
+                  key={key}
+                  zoneKey={key}
+                  label={label}
+                  sublabel={sublabel}
+                  file={files[key]}
+                  isDragging={dragging === key}
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    setDragging(key);
+                  }}
+                  onDragLeave={() => setDragging(null)}
+                  onDrop={(e) => onDrop(key, e)}
+                  onClick={() => fileRefs.current[key]?.click()}
+                  onInputChange={(e) => onInputChange(key, e)}
+                  inputRef={(el) => {
+                    fileRefs.current[key] = el;
+                  }}
+                />
+              ))}
             </div>
 
-            {isSample && (
-              <p className="text-xs mb-6" style={{ color: "var(--muted)" }}>
-                Using the sample Italian restaurant data set. Upload your own files above to
-                replace it.
-              </p>
-            )}
+            <SampleDataIndicator isSample={isSample} />
 
             {error && (
               <div
@@ -492,44 +345,7 @@ export default function Home() {
         {(loading ||
           (!loading && visibleSteps === ANALYSIS_STEPS.length && specials.length === 0)) &&
           visibleSteps > 0 && (
-            <div className="max-w-sm mb-10">
-              <div
-                className="rounded-xl p-6"
-                style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
-              >
-                <p
-                  className="text-xs uppercase tracking-widest mb-5"
-                  style={{ color: "var(--muted)" }}
-                >
-                  In progress
-                </p>
-                <div className="space-y-4">
-                  {ANALYSIS_STEPS.slice(0, visibleSteps).map((step, i) => {
-                    const done = i < visibleSteps - 1;
-                    return (
-                      <div key={i} className="animate-step flex items-center gap-3">
-                        <div className="w-5 h-5 flex items-center justify-center shrink-0">
-                          {done ? (
-                            <CheckIcon color="var(--accent)" />
-                          ) : (
-                            <span
-                              className="w-1.5 h-1.5 rounded-full animate-pulse-dot"
-                              style={{ background: "var(--ink)" }}
-                            />
-                          )}
-                        </div>
-                        <span
-                          className="text-sm"
-                          style={{ color: done ? "var(--muted)" : "var(--ink)" }}
-                        >
-                          {step}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
+            <AnalysisProgress steps={ANALYSIS_STEPS} visibleSteps={visibleSteps} />
           )}
 
         {/* Results */}
@@ -556,69 +372,7 @@ export default function Home() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {specials.slice(0, visibleCards).map((special, i) => (
-                <div
-                  key={i}
-                  className="animate-fade-slide rounded-xl overflow-hidden"
-                  style={{
-                    background: "var(--surface)",
-                    border: "1px solid var(--border)",
-                    boxShadow: "0 1px 3px rgba(26, 24, 21, 0.05)",
-                    animationDelay: `${i * 80}ms`,
-                  }}
-                >
-                  <div className="p-6">
-                    {/* Badge + Price row */}
-                    <div className="flex items-start justify-between gap-3 mb-5">
-                      <span
-                        className="inline-flex items-center text-xs font-medium tracking-wide uppercase px-2.5 py-1 rounded-md"
-                        style={{
-                          border: "1px solid var(--accent)",
-                          color: "var(--accent)",
-                        }}
-                      >
-                        {special.badge}
-                      </span>
-                      <span
-                        className="text-lg font-semibold whitespace-nowrap"
-                        style={{ color: "var(--ink)" }}
-                      >
-                        {special.suggested_price}
-                      </span>
-                    </div>
-
-                    {/* Dish name */}
-                    <h4
-                      className="text-xl leading-snug mb-2"
-                      style={{ color: "var(--ink)", fontFamily: "var(--font-display)", fontWeight: 600 }}
-                    >
-                      {special.name}
-                    </h4>
-
-                    {/* Description */}
-                    <p
-                      className="text-sm leading-relaxed mb-5 line-clamp-2"
-                      style={{ color: "var(--muted)" }}
-                    >
-                      {stripEmDashes(special.description)}
-                    </p>
-
-                    {/* Reason */}
-                    <div
-                      className="pt-4"
-                      style={{ borderTop: "1px solid var(--border)" }}
-                    >
-                      <p
-                        className="text-[11px] uppercase tracking-wider mb-1"
-                        style={{ color: "var(--muted)" }}
-                      >
-                        Why this one
-                      </p>
-                      <p className="text-sm" style={{ color: "var(--ink)" }}>
-                        {stripEmDashes(special.reason)}
-                      </p>
-                    </div>
-                  </div>
-                </div>
+                <SpecialCard key={i} special={special} index={i} />
               ))}
             </div>
 
