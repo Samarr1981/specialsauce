@@ -1,0 +1,17 @@
+ingredient,unit,current_stock,average_weekly_usage,reorder_level,supplier
+salmon fillet,kg,42,10,8,FreshCatch Co
+beef patty,kg,15,18,12,Prime Meats
+romaine lettuce,heads,30,25,20,Garden Fresh
+arborio rice,kg,8,6,5,Italian Imports
+mixed mushrooms,kg,28,8,6,Forest Fungi
+dark chocolate,kg,12,5,4,Belgian Imports
+butternut squash,kg,55,12,10,Garden Fresh
+prawns,kg,18,14,10,FreshCatch Co
+cream,liters,20,15,10,Dairy Direct
+parmesan,kg,9,7,5,Italian Imports
+cherry tomatoes,kg,35,20,15,Garden Fresh
+lemon,units,80,40,30,Citrus Fresh
+dill,bunches,25,8,6,Garden Fresh
+garlic,heads,60,30,20,Garden Fresh
+ginger,kg,8,4,3,Asian Imports
+cream cheese,kg,22,8,6,Dairy Direct
