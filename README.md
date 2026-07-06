@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SpecialSauce
 
-## Getting Started
+A tool that turns a restaurant's overstocked inventory into weekly specials worth putting on the menu.
 
-First, run the development server:
+Live demo: https://specialsauce.vercel.app/
+
+## Why this exists
+
+Restaurants end up sitting on ingredients that aren't moving fast enough, and menu items that quietly underperform week to week. Usually a manager just eyeballs the walk-in and guesses at a special. This reads the actual menu, inventory, and sales data and works out what's piling up, then builds specials around it that a kitchen would actually want to cook.
+
+## How it works
+
+You upload three CSVs: current menu, inventory levels, and the past week's sales (or load the built-in sample data to try it without any files on hand). The app cross-references stock levels against sales velocity to find what's overstocked and underselling, then sends that to Claude, which drafts four specials designed around the ingredients that need to move.
+
+## Tech stack
+
+- Next.js (App Router)
+- TypeScript
+- Tailwind CSS
+- Anthropic SDK, Claude Sonnet
+
+## Scope
+
+Built solo in a single evening at the 7shifts x Anthropic Build Night. It's intentionally in-memory, no auth, no database. Persistence wasn't part of the problem the demo needed to solve.
+
+## Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+git clone <repo-url>
+cd specialsauce
+pnpm install
+echo "ANTHROPIC_API_KEY=your-key-here" > .env.local
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+![screenshot](./screenshot.png)
